@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,12 +19,14 @@
 		22EABC0D83704A5EB1BBACEF /* viola_d4.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2F71AFA8728245D89821CA9C /* viola_d4.wav */; };
 		23ED318093FF4BCFAC10D237 /* cello.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4956867A9ED24F0D85891A9E /* cello.wav */; };
 		254D370639664B26A8CD59EA /* viola_b5.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8DBEF6F5E3194FCD8CD28C36 /* viola_b5.wav */; };
+		25A922A730C1E7A1008EAF76 /* SteadyPointWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 25A9229D30C1E7A0008EAF76 /* SteadyPointWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2D265BF20135471D99FB1CD4 /* viola_a4.wav in Resources */ = {isa = PBXBuildFile; fileRef = 367A5D45D28748B8BC4CD482 /* viola_a4.wav */; };
 		2EA9EBE2945E4B488C532031 /* violin_c4.wav in Resources */ = {isa = PBXBuildFile; fileRef = A0F9FE5C2D7A4FE7BA40539C /* violin_c4.wav */; };
 		30376EED624E412C90372725 /* viola.wav in Resources */ = {isa = PBXBuildFile; fileRef = D5EFE5A7F4714551A3A7120E /* viola.wav */; };
 		31571AB07640B1291573380E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FE6934B2F53A271DF616C4BD /* PrivacyInfo.xcprivacy */; };
 		3F0F1BE338184D9AAABC6004 /* viola_c3.wav in Resources */ = {isa = PBXBuildFile; fileRef = CB2F323ED24D48B9AB2DE8A6 /* viola_c3.wav */; };
 		457CEC5520804DE4A4A7E219 /* violin_c4.wav in Resources */ = {isa = PBXBuildFile; fileRef = A0F9FE5C2D7A4FE7BA40539C /* violin_c4.wav */; };
+		47F53CC201B6B537C0403BD2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		4BA4EBDCB33942249CE8A623 /* violin_g6.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B388E7A575549E8AF900DFD /* violin_g6.wav */; };
 		4D49F3BA4AC1400EA733CD6C /* violin_g6.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B388E7A575549E8AF900DFD /* violin_g6.wav */; };
 		539114C3458645369AA6DE68 /* cello_g2.wav in Resources */ = {isa = PBXBuildFile; fileRef = BA9308A2A7254D6ABD3EBF6E /* cello_g2.wav */; };
@@ -65,7 +67,28 @@
 			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
 			remoteInfo = SteadyPointCLI;
 		};
+		25A922A530C1E7A1008EAF76 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 25A9229C30C1E7A0008EAF76;
+			remoteInfo = "SteadyPointWatch Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		25A922A830C1E7A1008EAF76 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				25A922A730C1E7A1008EAF76 /* SteadyPointWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		00E356EE1AD99517003FC87E /* SteadyPointCLITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SteadyPointCLITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,6 +104,7 @@
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = SteadyPointCLI/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-SteadyPointCLI-SteadyPointCLITests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SteadyPointCLI-SteadyPointCLITests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DFCF96A3CEF45DFA7F39639 /* viola_e5.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = viola_e5.wav; path = ../src/assets/audio/viola_e5.wav; sourceTree = "<group>"; };
+		25A9229D30C1E7A0008EAF76 /* SteadyPointWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SteadyPointWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2F71AFA8728245D89821CA9C /* viola_d4.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = viola_d4.wav; path = ../src/assets/audio/viola_d4.wav; sourceTree = "<group>"; };
 		367A5D45D28748B8BC4CD482 /* viola_a4.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = viola_a4.wav; path = ../src/assets/audio/viola_a4.wav; sourceTree = "<group>"; };
 		3AAE88907E624A66AEEBBCC2 /* cello_d3.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = cello_d3.wav; path = ../src/assets/audio/cello_d3.wav; sourceTree = "<group>"; };
@@ -109,6 +133,20 @@
 		FE6934B2F53A271DF616C4BD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = SteadyPointCLI/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		25A9229E30C1E7A0008EAF76 /* SteadyPointWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = "SteadyPointWatch Watch App";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		00E356EB1AD99517003FC87E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -123,6 +161,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-SteadyPointCLI.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		25A9229A30C1E7A0008EAF76 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,6 +256,7 @@
 				13B07FAE1A68108700A75B9A /* SteadyPointCLI */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* SteadyPointCLITests */,
+				25A9229E30C1E7A0008EAF76 /* SteadyPointWatch Watch App */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
@@ -226,6 +272,7 @@
 			children = (
 				13B07F961A680F5B00A75B9A /* SteadyPointCLI.app */,
 				00E356EE1AD99517003FC87E /* SteadyPointCLITests.xctest */,
+				25A9229D30C1E7A0008EAF76 /* SteadyPointWatch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -276,14 +323,36 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
 				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				25A922A830C1E7A1008EAF76 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				25A922A630C1E7A1008EAF76 /* PBXTargetDependency */,
+			);
+			name = SteadyPointCLI;
+			productName = SteadyPointCLI;
+			productReference = 13B07F961A680F5B00A75B9A /* SteadyPointCLI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		25A9229C30C1E7A0008EAF76 /* SteadyPointWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 25A922AB30C1E7A1008EAF76 /* Build configuration list for PBXNativeTarget "SteadyPointWatch Watch App" */;
+			buildPhases = (
+				25A9229930C1E7A0008EAF76 /* Sources */,
+				25A9229A30C1E7A0008EAF76 /* Frameworks */,
+				25A9229B30C1E7A0008EAF76 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = SteadyPointCLI;
-			productName = SteadyPointCLI;
-			productReference = 13B07F961A680F5B00A75B9A /* SteadyPointCLI.app */;
+			fileSystemSynchronizedGroups = (
+				25A9229E30C1E7A0008EAF76 /* SteadyPointWatch Watch App */,
+			);
+			name = "SteadyPointWatch Watch App";
+			productName = "SteadyPointWatch Watch App";
+			productReference = 25A9229D30C1E7A0008EAF76 /* SteadyPointWatch Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -292,6 +361,7 @@
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 1210;
 				TargetAttributes = {
 					00E356ED1AD99517003FC87E = {
@@ -300,6 +370,9 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1120;
+					};
+					25A9229C30C1E7A0008EAF76 = {
+						CreatedOnToolsVersion = 26.6;
 					};
 				};
 			};
@@ -318,6 +391,7 @@
 			targets = (
 				13B07F861A680F5B00A75B9A /* SteadyPointCLI */,
 				00E356ED1AD99517003FC87E /* SteadyPointCLITests */,
+				25A9229C30C1E7A0008EAF76 /* SteadyPointWatch Watch App */,
 			);
 		};
 /* End PBXProject section */
@@ -380,6 +454,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		25A9229B30C1E7A0008EAF76 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47F53CC201B6B537C0403BD2 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -407,13 +489,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI/Pods-SteadyPointCLI-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI/Pods-SteadyPointCLI-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -472,13 +550,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI-SteadyPointCLITests/Pods-SteadyPointCLI-SteadyPointCLITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI-SteadyPointCLITests/Pods-SteadyPointCLI-SteadyPointCLITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -493,13 +567,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI/Pods-SteadyPointCLI-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI/Pods-SteadyPointCLI-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -514,13 +584,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI-SteadyPointCLITests/Pods-SteadyPointCLI-SteadyPointCLITests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-SteadyPointCLI-SteadyPointCLITests/Pods-SteadyPointCLI-SteadyPointCLITests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -547,6 +613,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		25A9229930C1E7A0008EAF76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -554,6 +627,11 @@
 			isa = PBXTargetDependency;
 			target = 13B07F861A680F5B00A75B9A /* SteadyPointCLI */;
 			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
+		};
+		25A922A630C1E7A1008EAF76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 25A9229C30C1E7A0008EAF76 /* SteadyPointWatch Watch App */;
+			targetProxy = 25A922A530C1E7A1008EAF76 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -618,7 +696,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_EXPLICIT_MODULES = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 66;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6N4P2VVN25;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = SteadyPointCLI/Info.plist;
@@ -632,7 +710,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kaivo.steadypoint;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = SteadyPointCLI;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -647,7 +725,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_EXPLICIT_MODULES = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 66;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6N4P2VVN25;
 				INFOPLIST_FILE = SteadyPointCLI/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -660,10 +738,109 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kaivo.steadypoint;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = SteadyPointCLI;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		25A922A930C1E7A1008EAF76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 6N4P2VVN25;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SteadyPointWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SteadyPointWatch;
+				INFOPLIST_KEY_NSMotionUsageDescription = "SteadyPoint reads the watch's motion sensor to measure tremor.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.reactjs.native.example.SteadyPointCLI;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.example.SteadyPointCLI.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		25A922AA30C1E7A1008EAF76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 6N4P2VVN25;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SteadyPointWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SteadyPointWatch;
+				INFOPLIST_KEY_NSMotionUsageDescription = "SteadyPoint reads the watch's motion sensor to measure tremor.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.reactjs.native.example.SteadyPointCLI;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.example.SteadyPointCLI.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};
@@ -741,7 +918,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -815,7 +995,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -840,6 +1023,15 @@
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
 				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		25A922AB30C1E7A1008EAF76 /* Build configuration list for PBXNativeTarget "SteadyPointWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25A922A930C1E7A1008EAF76 /* Debug */,
+				25A922AA30C1E7A1008EAF76 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

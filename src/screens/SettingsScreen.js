@@ -8,6 +8,7 @@ import DeviceInfo from 'react-native-device-info';
 import { VOICE_OPTIONS } from './SonificationSettingsScreen';
 import { formatValue } from '../utils/calibrationLimits';
 import { go } from '../navigation/go';
+import { watchLinkAvailable } from '../services/watchLink';
 
 // THIRTY-FIFTH follow-up: the main Settings page is now a short menu —
 // Calibration and Sonification each open their own sub-page
@@ -78,6 +79,16 @@ export default function SettingsScreen() {
             onPress={() => go(navigation, 'sonificationSettings')}
             c={c}
           />
+          {/* SIXTY-SEVENTH follow-up: Apple Watch link test — iPhone only, and
+              only once the native watch module is in the build. */}
+          {watchLinkAvailable() && (
+            <MenuRow
+              title="Apple Watch link test"
+              subtitle="Check the watch’s motion data reaches the phone"
+              onPress={() => go(navigation, 'watchLinkTest')}
+              c={c}
+            />
+          )}
         </View>
 
         {/* THIRTY-FOURTH follow-up: app version and build number, read from

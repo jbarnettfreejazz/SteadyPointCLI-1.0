@@ -2472,6 +2472,8 @@ PODS:
   - RNSVG (15.15.5):
     - React-Core
   - SocketRocket (0.7.1)
+  - SteadyPointWatchBridge (0.1.0):
+    - React-Core
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -2559,6 +2561,7 @@ DEPENDENCIES:
   - RNSound (from `../node_modules/react-native-sound`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - SocketRocket (~> 0.7.1)
+  - SteadyPointWatchBridge (from `./SteadyPointWatchBridge`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -2732,6 +2735,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-sound"
   RNSVG:
     :path: "../node_modules/react-native-svg"
+  SteadyPointWatchBridge:
+    :path: "./SteadyPointWatchBridge"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -2820,8 +2825,9 @@ SPEC CHECKSUMS:
   RNSound: 314cc5226453ef4a3314a196c65e8a65e5106a7b
   RNSVG: 7ee150379dc2a5ed4c9fdac92a5d6efab98e9cf7
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
+  SteadyPointWatchBridge: 3357f3dc9a9a5a6d08f8908d6a74f1dd3581ca12
   Yoga: 3196a843cc5f4bc433f1a41cf17cdf804a01a529
 
-PODFILE CHECKSUM: 73d4b4b3c52d8dc05b947d9b11d8653cd5a108bb
+PODFILE CHECKSUM: e69e04d68f8621282deab4a073778eb68ffd4ea8
 
 COCOAPODS: 1.17.0

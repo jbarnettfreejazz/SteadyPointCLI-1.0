@@ -30,6 +30,10 @@ target 'SteadyPointCLI' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # SIXTY-SEVENTH follow-up: Apple Watch link (Watch Connectivity) — a local
+  # pod, so the iPhone side needs no Xcode project edits. iOS only.
+  pod 'SteadyPointWatchBridge', :path => './SteadyPointWatchBridge'
+
   target 'SteadyPointCLITests' do
     inherit! :complete
     # Pods for testing

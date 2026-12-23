@@ -1,4 +1,4 @@
-# SteadyPoint — handoff note (Nov 16, 2026)
+# SteadyPoint — handoff note (Dec 3, 2026)
 
 React Native 0.81.6 app (old architecture; upgraded from 0.75.4 in the
 Fifty-fourth follow-up — do not go past 0.81.x, see README) (repo root), on iOS and — since the Fifty-second
@@ -28,6 +28,14 @@ names (e.g. `FIFTIETH follow-up`).
 - **Deliver the full zip and unzip it whole into the TestFlight/git folder**
   (Nov 10: copying changed files one by one missed `src/navigation/go.js`
   and broke Archive).
+- **Apple Watch (from the 67th)**: the zip also carries
+  `ios/SteadyPointWatch Watch App/` (watch app sources + assets) and
+  `ios/SteadyPointWatchBridge/` (local pod). The watch *target* lives in
+  James's `project.pbxproj` (added by hand once — README, Sixty-seventh
+  follow-up); later rounds only replace files in that folder. New iPhone
+  native code goes in the local pod, not the Xcode project. Run `pod install`
+  when the Podfile or pod changes. Swift can't be compiled in the sandbox —
+  say so when delivering watch code.
 - **Every change goes to both iOS and Android** (James, Nov 9): implement on
   both, add tests that run as both (`globalThis.__os`), give a device test
   list split by platform, and set `steadypointVersionCode` to the round
@@ -54,6 +62,14 @@ trail; three fixed rows under it explain the current reading.
 - 57th: Edit Calibration during a session as a screen (Android + iOS).
 
 ## Waiting on device testing
+
+00000. **68a — Apple Watch link with flow control** (iOS; Android: version 68,
+   no watch row). Round 67 was tested Dec 3 (see README, Sixty-eighth
+   follow-up): link worked but delivery came in waves with up to 30 s
+   delay. 68a adds ack-based flow control on the watch, stale-skipping in the
+   playout and diagnostics. James runs the 68a test list (worn, without the
+   debugger; then with debugger; then off-wrist) and sends the logs. If the
+   delay is fixed → round 68b feeds the watch into sessions.
 
 0000. **66th** — iOS and Android: guardrails off → floor up to 50% of full
    scale (2.000 g at 4.00 g); guardrails back on → min(floor, 0.100, 10% of
@@ -175,6 +191,40 @@ Google Play: the user is creating a **personal** developer account (needs a
 closed test with 12+ testers for 14 days before going public). Play lists
 medical apps as organization-only, so the listing and health declaration
 should present SteadyPoint as wellness/biofeedback, not diagnosis.
+
+## Apple Watch sensor (agreed Dec 2)
+
+- watchOS app bundled with the iPhone app; test watch: Apple Watch SE,
+  watchOS 11.6.2 (deployment target 11.0). One watch first.
+- Stream **raw** accelerometer (g, gravity included, like the M5Stick) and
+  feed `pushPacket` through the 50 Hz playout — everything downstream stays
+  unchanged. Fallbacks if the link is poor, in order: 1 s batches + longer
+  playout delay; raw at 25 Hz; values computed on the watch (last resort —
+  duplicates dsp.js, loses wizard and per-axis sound input).
+- Background: physical therapy `WKExtendedRuntimeSession` (1 h), wrist tap +
+  "Keep going" for longer Continuous sessions (James chose this, option a).
+  No workout session. James is asking App Review about the approach (c).
+- James's setup: watch target added (Dec 3); watch is an Apple Watch SE on
+  watchOS 11.6.2, connected to Xcode after turning on the watch's Wi-Fi.
+  James is new to Xcode/Apple — give click-by-click steps. Corrected setup
+  steps are in README (One-time Xcode setup). Tests should run with the
+  watch worn and Xcode's debugger detached (Stop after Run).
+- Round 67 (link test) delivered and tested; **68a** (flow control) delivered.
+  **Round 68b** (after 68a results look good): sensor
+  choice in Settings (M5Stick / Apple Watch, iPhone only), `sensor.js` in
+  front of BLE (connect, START/STOP, connected state), watch samples into
+  `pushPacket` with the watch's sample rate (small optional parameter in
+  liveSession; M5Stick path unchanged), "waiting for watch" after ~3 s without
+  data, disconnect path after ~30 s, `sensorSource` saved per session,
+  WCSession activated at app start.
+- **Open for round 68 — calibration**: Claude proposed one shared calibration
+  (recalibrate when switching sensors); James read it as "a single set of
+  default calibration values for any Apple Watch" and liked that. Clarified:
+  those are different ideas — watch-specific defaults for people who haven't
+  calibrated with a watch is a good addition. Ask James which (or both)
+  before building round 68.
+- M5Stick firmware facts (both sketches seen): see README, Sixty-seventh
+  follow-up. Both sensors advertise as "TremorMonitor".
 
 ## Ideas discussed, not started (ask before doing)
 

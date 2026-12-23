@@ -3815,6 +3815,274 @@ Changed: `src/utils/calibrationLimits.js`, `src/utils/calibrationWizard.js`,
 `tests/render/testRec.mjs`, `tests/render/viewMap.mjs`, `README.md`,
 `HANDOFF.md`.
 
+## Sixty-seventh follow-up — Apple Watch as a sensor, round 1: link test
+
+Goal of the Apple Watch work: let a watchOS app (bundled with the iPhone app,
+installed through TestFlight/App Store) act as the motion sensor, alongside
+the M5Stick. Agreed plan (Dec 2): stream **raw** samples, not values computed
+on the watch — the whole app runs from `pushPacket(x, y, z)`, so a watch that
+sends what the M5Stick sends needs no changes downstream. This round only
+measures the link; sessions still use the M5Stick. Round 68 wires the watch
+in as a sensor choice.
+
+**What the M5Stick firmware sends** (both sketches checked, M5StickC PLUS and
+M5Stick S3): `accX,accY,accZ,gyroX,gyroY,gyroZ` as text (`%.4f`), accel in g
+with gravity, gyro in °/s (unused by the app), no filtering; `delay(20)` after
+each read+send, so slightly under 50 Hz with jitter (the app estimates the
+rate from arrivals). START enables streaming, STOP pauses, no reply; the flag
+isn't reset on disconnect. Both advertise as "TremorMonitor". The app removes
+each axis's mean before intensity, frequency and pitch, so gravity (and its
+sign: +1 g on the M5 chips, −1 g on Apple's) doesn't matter.
+
+**Watch app** (`ios/SteadyPointWatch Watch App/`, SwiftUI, watchOS 11+):
+- `SensorController.swift`: accelerometer at 50 Hz (`CMMotionManager`), raw
+  g with gravity — same as the M5Stick. Every 10 samples (~0.2 s) a binary
+  batch goes to the phone with `WCSession.sendMessageData`. Format (version
+  1, little-endian): 36-byte header (`SP`, version, type, seq, count, first
+  and last sample time on the watch clock, send time) + 12 bytes per sample
+  (float32 x, y, z) — 156 bytes per batch. The sequence number also advances
+  for batches that couldn't be sent (phone not reachable), so the phone can
+  count what was lost. Status message every 5 s (counters, runtime session
+  state, battery).
+- Keeps running with the wrist down through a **physical therapy**
+  `WKExtendedRuntimeSession` (background, up to 1 hour). Shortly before it
+  ends the watch taps the wrist and shows **Keep going**, which starts a new
+  one (only possible with the app in front). No workout session (App Review
+  risk for a non-workout app; James is asking App Review separately).
+- `ContentView.swift`: Start/Stop sensor, Keep going, counters.
+- Commands from the phone: `START` / `STOP`, same meaning as the M5Stick. The
+  phone can't open the watch app — open SteadyPoint on the watch first.
+- Marked `nonisolated` (Xcode 26 makes new targets MainActor by default; the
+  accelerometer and Watch Connectivity call in on their own queues).
+  Delegate callbacks only pass plain values to the main queue (Swift 6
+  strict concurrency).
+- `Assets.xcassets`: the iPhone's 1024 px icon as the watch icon (TestFlight
+  rejects a watch app without one).
+
+**iPhone side**:
+- `ios/SteadyPointWatchBridge/` — native module `SPWatch` (Objective-C, old
+  architecture) as a **local CocoaPod** listed in the Podfile, so the iPhone
+  side needs no Xcode project-file change. Emits `SPWatchBatch` (base64 batch
+  + receive time), `SPWatchStatus`, `SPWatchState`; methods `activate`,
+  `getState`, `sendCommand`.
+- `src/services/watchLink.js` — wrapper; not available on Android (or on an
+  iPhone build before `pod install`), every call a harmless no-op then.
+- `src/utils/watchPacket.js` — batch decoder (+ encoder for tests, base64).
+- `src/utils/watchLinkStats.js` — received / lost batches (from seq numbers;
+  a watch restart starts a new run), longest gap, gaps > 1 s, delay median /
+  95% (phone receive − watch send; the clocks are only roughly in step),
+  sample rate from the watch's own timestamps; one-line log summary.
+- `src/utils/watchPlayout.js` — releases the bursty batches at a steady 50 Hz,
+  500 ms behind real time, using the watch's sample timestamps (the smallest
+  recent arrival offset is the reference; a jump of > 2 s in watch time
+  resyncs). This is what round 68 will feed into `pushPacket`.
+- `src/screens/WatchLinkTestScreen.js` — **Settings › Apple Watch link test**
+  (iPhone only, shown only when the module is in the build): link state,
+  Start / Stop (to the watch), waveform through the playout, the numbers
+  above, Reset counters, Share log. While new data arrives it writes a
+  summary line to the shareable log every 30 s (one final line after the
+  data stops).
+
+Nothing else changed: no changes to sessions, intensity, map, sound or history.
+Android: no Apple Watch, the Settings row isn't shown; behaviour unchanged.
+
+### One-time Xcode setup for the watch target (Mac, Xcode 26.6)
+
+The zips still leave out `project.pbxproj`, and a new target can only be added
+there, so this is done once by hand. After that, later rounds just replace
+files in the watch folder (Xcode keeps new targets' folders in sync).
+*(Corrected in 68a from James's first setup, Dec 3.)*
+
+1. Unzip the whole zip into the test directory as usual, then `npm install`
+   and `cd ios && pod install && cd ..` (adds the `SteadyPointWatchBridge`
+   pod). Note `&&`, not `&` — a single `&` runs each part in the background.
+2. In Finder, **rename** `ios/SteadyPointWatch Watch App` to
+   `ios/watch-files-temp` (so Xcode can create the folder itself).
+3. Open `ios/SteadyPointCLI.xcworkspace`. File › New › Target… › **watchOS** ›
+   **App** › Next, then:
+   - Product Name **`SteadyPointWatch`**
+   - Team: same as the iPhone app; **Organization Identifier `com.kaivo`**
+     (Finish stays disabled until it's filled in)
+   - **Watch App for Existing iOS App**, companion **SteadyPointCLI**
+   - Interface SwiftUI, Language Swift, **Testing System: None**, Storage:
+     None; notification scene / complication off
+   - The bundle ID preview may read `com.kaivo.SteadyPointWatch` — fine,
+     it's fixed in step 6. Finish (Activate the scheme if asked). Xcode
+     creates `ios/SteadyPointWatch Watch App/`.
+4. In Finder, in that new folder: delete the two Swift files Xcode made
+   (`…App.swift` and `ContentView.swift`) and its `Assets.xcassets`; move the
+   three Swift files and `Assets.xcassets` from `watch-files-temp` in; delete
+   `watch-files-temp`. Leave anything else Xcode created.
+5. **Important —** target **SteadyPointWatch Watch App** › General ›
+   Minimum Deployments: **watchOS 11.0** (Build Settings: `WATCHOS_DEPLOYMENT_TARGET
+   = 11.0`). Xcode 26 defaults to its newest watchOS; the test watch (Apple
+   Watch SE) runs 11.6.2. If this is missed the watch is greyed out as a run
+   destination with "OS version less than deployment target".
+6. Same target › **Signing & Capabilities** (General only links there):
+   - **Bundle Identifier `com.kaivo.steadypoint.watchkitapp`** — it must
+     start with the iPhone app's ID or it isn't embedded / TestFlight rejects it
+   - Automatically manage signing, same Team
+   - **+ Capability › Background Modes** › session type **Physical therapy**
+7. Same target › **Info**: check **WKCompanionAppBundleIdentifier** =
+   `com.kaivo.steadypoint` (it may instead be in Build Settings as
+   `INFOPLIST_KEY_WKCompanionAppBundleIdentifier`); add **Privacy - Motion
+   Usage Description** ("SteadyPoint reads the watch's motion sensor to
+   measure tremor.").
+8. Check target **SteadyPointCLI** › Build Phases has **Embed Watch Content**
+   with the watch app (Xcode adds it).
+9. Connect the watch to Xcode (the hard part — what worked on Dec 3):
+   - Xcode › Settings › Components: **watchOS** platform installed.
+   - Watch has a **passcode**; **Wrist Detection** on (watch Settings ›
+     Passcode) and **Unlock with iPhone** on (Watch app on the iPhone ›
+     Passcode), so it stays unlocked while worn.
+   - **Watch Wi-Fi ON and joined to the Mac's network** (watch Settings ›
+     Wi-Fi). Xcode reaches the watch over Wi-Fi; without it Xcode lists the
+     watch as disconnected ("Timed out while trying to establish tunnel").
+   - iPhone plugged into the Mac, unlocked; accept **Trust** on the iPhone and
+     on the watch. `xcrun devicectl list devices` should list the watch.
+   - The **Developer Mode** toggle (watch Settings › Privacy & Security) only
+     appears after Xcode has connected to the watch. Turn it on, restart,
+     confirm Turn On with the passcode.
+   - First time: Xcode **copies shared cache symbols** (Devices and
+     Simulators) — 10–30+ min, restarts from 0 % if interrupted. Wear the
+     watch unlocked, keep the Mac awake (`caffeinate -d`).
+10. Install: iPhone app as usual (`npx react-native run-ios --device`; if it
+    fails on watch-app signing, run **SteadyPointCLI** from Xcode once).
+    Watch app: scheme **SteadyPointWatch Watch App** › your watch › Run.
+
+**Each later round:** unzip, `npm install`, `pod install`, install the iPhone
+app, then Run the watch scheme once when the Swift files changed.
+**For tests, don't leave Xcode attached:** after Run, press **Stop ■** (the app
+stays installed) and open SteadyPoint from the watch's app list — or Product ›
+Scheme › Edit Scheme › Run › Info › untick **Debug executable**. Wear the
+watch on the wrist, as in real use. Commit `ios/SteadyPointCLI.xcodeproj/project.pbxproj`
+(it holds the watch target), the watch folder, `ios/Podfile.lock` and any
+shared scheme; not `xcuserdata/` or `ios/Pods/`.
+
+For TestFlight: set Version and Build at **project** level and delete the
+per-target values so both apps inherit them (the watch app's must match the
+iPhone app's); Archive the **SteadyPointCLI** scheme to Any iOS Device. Internal
+testers get builds without review; the watch app installs with the iPhone app
+(or Watch app on the iPhone › SteadyPoint › Install).
+
+### Device test list
+
+**iOS (iPhone + Apple Watch SE)** — after each test, Share log from the link
+test screen and send the file:
+1. Settings shows **Apple Watch link test**. Open SteadyPoint on the watch
+   first; the phone says "Apple Watch connected."
+2. Phone screen on, link test open: **Start** on the phone → the watch shows
+   "running"; shake the wrist → the waveform moves smoothly (not in jumps).
+   Run 10 min: batches lost, longest gap, delay, rate (~50 Hz).
+3. Stop, then **Start sensor** on the watch itself → data arrives too.
+4. **Wrist down** for 5 min (phone screen on) → data keeps arriving?
+5. **Phone locked** for 5 min while the watch streams → unlock: what was lost?
+6. Walk ~10 m away and back → gaps, recovery.
+7. **1 hour**: near the end the watch taps the wrist and shows Keep going →
+   tap it; continue 10 min. Once more without tapping: what happens at the
+   hour (watch session shows "expired")?
+8. Watch battery at start and after 1 h (in the log lines).
+9. Regression: an ordinary M5Stick session still works.
+
+**Android**: Settings has no Apple Watch row; an ordinary session works;
+Settings shows version (67).
+
+**Decision after testing**: under ~1% lost and gaps under 1 s → round 68 feeds
+the watch's raw samples into sessions. Otherwise, in order: bigger 1 s batches
+with a longer playout delay; raw at 25 Hz (enough for tremor up to 12 Hz);
+only then computing values on the watch.
+
+Tests: `logic/test19.mjs` (67 — batch format byte by byte, base64, link
+stats incl. loss/restart/duplicates/delay/rate, playout: 1000 jittered
+samples out steady at 50 Hz with no bursts, resync, late; `watchLink` on iOS,
+Android and iOS without the pod), `render/testWatch.mjs` (33 — Settings row
+iPhone-only, link test screen: state texts, Start/Stop, stats from batches,
+waveform, log lines, reset, unmount, unreachable, Android). Render mocks
+gained `NativeModules` / `NativeEventEmitter`. Metro bundles build for iOS and
+Android. The ObjC bridge was syntax-checked with clang against stub headers;
+the Swift files couldn't be compiled here (no Swift toolchain) — first build
+in Xcode is the check. 874 passed.
+
+Changed: new `ios/SteadyPointWatch Watch App/` (3 Swift files +
+`Assets.xcassets`), new `ios/SteadyPointWatchBridge/` (podspec, `.h`, `.m`),
+`ios/Podfile`, new `src/services/watchLink.js`, new
+`src/utils/watchPacket.js`, `src/utils/watchLinkStats.js`,
+`src/utils/watchPlayout.js`, new `src/screens/WatchLinkTestScreen.js`,
+`src/screens/SettingsScreen.js`, `src/navigation/RootNavigator.js`,
+`android/gradle.properties` (67), `tests/run-all.mjs`,
+`tests/render/mocks.js`, `tests/render/slidermock.js`, new
+`tests/logic/test19.mjs`, `entry19.js`, `mock19rn.js`,
+`tests/render/testWatch.mjs`, `entryWatch.js`, `tests/README.md`,
+`README.md`, `HANDOFF.md`.
+
+## Sixty-eighth follow-up (68a) — Apple Watch link: flow control
+
+**Round 67 results** (Dec 3, 10 min, phone screen on; watch held in the hand
+/ on the desk, app started from Xcode with the debugger attached): the watch
+sampled perfectly (50.2 Hz) and almost nothing was lost (1.9 %), but delivery
+came in waves. The first ~90 s were ideal (0 lost, gaps ≤ 0.3 s, delay ~52
+ms); then Watch Connectivity delivered fewer than the 5 batches/s it was
+given (88–129 per 30 s instead of 150), queued the rest and caught up later
+in bursts (197–241 per 30 s) — delays grew to 25–31 s, and once the backlog
+broke down (62 send errors, 59 batches lost). Ideal again at ~6–7 min, then
+the same pattern. Cause not certain: off-wrist (locked) watch and the
+attached debugger are the suspects; the screen being off was ruled out.
+
+**Changes (cause-independent):**
+- **Watch — flow control** (`SensorController.swift`): one batch in flight;
+  the next goes when the phone acknowledges (the iPhone bridge already
+  replies on arrival). Samples gathered meanwhile go into the next batch:
+  10 samples (0.2 s) on a good link, growing to 100 (2 s) when it slows, so no
+  queue can build up. Unsent samples older than 3 s are dropped ("stale").
+  An ack missing after 5 s counts as a timeout and sending carries on.
+- **Watch — diagnostics** in the 5-second status: app state (active /
+  inactive / background), debugger attached, ack round trip (median / max),
+  batch size (avg / max), stale samples, ack timeouts, late acks. Watch
+  screen shows ack, batch size, stale, timeouts. (watchOS has no public API
+  for "on wrist", so that isn't reported.)
+- **Phone — playout catches up** (`watchPlayout.js`): a sample more than
+  2.5 s old on arrival (against the freshest recent batch) is skipped and
+  counted, so a backlog is never replayed; a 2 s batch still passes. A jump
+  of > 2 s in watch time still resyncs.
+- **Phone — link test screen and log**: new rows *Watch app / debugger*,
+  *Watch ack*, *Watch batch*, *Watch: stale / timeouts*; *Playout … skipped*;
+  the 30-second log line carries all of them plus the average batch size.
+- README setup steps corrected from the first real setup (Organization
+  Identifier, Testing System None, bundle ID on Signing & Capabilities, the
+  watchOS 11.0 minimum, watch Wi-Fi, Developer Mode only after connecting,
+  symbol copy, running without the debugger).
+
+Batch format unchanged (count is now 10–100). Nothing outside the link test
+changed; Android unchanged apart from version 68.
+
+### Device test list (68a)
+
+Install the watch app from Xcode, press **Stop ■**, then start SteadyPoint
+from the watch's app list. Wear the watch. Phone: Auto-Lock **Never**, link
+test open. Reset counters before each, Share log after each:
+1. **10 min worn, normal use** (look at the watch now and then, otherwise
+   wrist down). Target: delay median < 200 ms, p95 < 2 s, gaps > 1 s rare.
+2. **3 min with the debugger attached** (run from Xcode, don't Stop) — to see
+   whether the debugger was the cause in round 67 (log shows debugger yes).
+3. **3 min off-wrist** on the desk (watch locks) — the other suspect.
+4. Then the remaining round 67 tests: phone locked 5 min, 10 m away, the
+   1-hour Keep going, battery (watch **off** the charger).
+Android: version 68, no watch row, ordinary session works.
+
+Tests: `logic/test19.mjs` 79 (+12: 100-sample batches, 2 s batch not
+skipped, stale batch skipped then live resumes, a 6 s stall with
+watch-side dropping recovers to < 100 ms lag with a bounded backlog,
+diagnostics in the log line), `render/testWatch.mjs` 39 (+6: new rows, log
+line). 892 passed. Swift still not compiled here — new: `sysctl` debugger
+check (`kinfo_proc`), `WKApplication.shared().applicationState` via
+`MainActor.assumeIsolated`; send any compile errors.
+
+Changed: `ios/SteadyPointWatch Watch App/SensorController.swift`,
+`ContentView.swift`, `src/utils/watchPlayout.js`, `src/utils/watchLinkStats.js`,
+`src/screens/WatchLinkTestScreen.js`, `android/gradle.properties` (68),
+`tests/logic/test19.mjs`, `tests/render/testWatch.mjs`, `tests/README.md`,
+`README.md`, `HANDOFF.md`.
+
 ## Roadmap
 1. Done: Infra — state, BLE, DSP, persistence, navigation shell, core
    Home -> Setup -> Recording -> Summary loop
